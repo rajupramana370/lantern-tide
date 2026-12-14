@@ -369,6 +369,7 @@ function updateReel(dt, t) {
     if (f.slackT > 2.6) { sfx.snap(); loseFish('Too much slack — it shook the hook free.'); return; }
   } else f.slackT = 0;
   if (f.progress >= 1) landFish();
+  else if (f.progress > 0.9 && rand() < dt * 2) splash(f.x, f.y - 24, 8);
 }
 
 // Staged states for screenshots (?shot=cast|reel|catch|shop&seed=7): the real
